@@ -1,25 +1,19 @@
 # LedgerSync
 
-**In development** · This repository contains the project design and roadmap. Application code will follow.
+**Completed** · This repository contains project documentation. The application source code is unpublished.
 
-## Reconciling a payment
+LedgerSync helps accountants match bank payments to vendor invoices and explain differences while preserving both original records.
 
-A vendor invoice shows ₹12,500. The bank statement shows ₹12,450 after a ₹50 fee. LedgerSync is designed to flag the difference and let an accountant explain it while preserving the original records.
+## How it works
 
-## Proposed design
+- The service imports CSV bank statements, compares payments with invoices and flags discrepancies for review.
+- Spring Security and JWT authentication restrict access by company and role. Administrators, accountants and auditors work with records for their own company.
+- A Spring `@Transactional` operation saves each adjustment and its audit entry together. Reviewers can trace the difference back to the source amounts.
 
-A bank entry and an invoice stay separate. A match links the two records, and any adjustment has a reason and an audit entry. Access is scoped to one company and the user’s role.
+## Example
 
-**Planned stack** — Java 21, Spring Boot, Spring Security, JWT, MySQL, React and Docker.
+Invoice #1042 shows ₹12,500. The bank statement records a payment of ₹12,450. An accountant records a ₹50 bank fee to reconcile the difference. Both original amounts remain available for review.
 
-## Roadmap
+**Technology** — Java 21, Spring Boot, Spring Security, JWT, MySQL, React and Docker.
 
-- [ ] Import CSV statements, validate amounts and flag duplicate rows.
-- [ ] Match transactions to invoices and surface ambiguous pairs for review.
-- [ ] Record adjustments and audit entries in one transaction with role-based permissions.
-
-## Acceptance test
-
-Use two fictional companies with the same invoice number. A user from one company should only see that company’s invoice, payment and adjustment history.
-
-[Rajat Thakur · Portfolio](https://rajatthakur8669.github.io/)
+[Try the interactive example on Rajat Thakur’s portfolio](https://rajatthakur8669.github.io/#ledgersync)
